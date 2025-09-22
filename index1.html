@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Card Maker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f5ff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #7b2cbf;
+    }
+    .form-box {
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 90%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    #card {
+      width: 400px;
+      height: 250px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+    }
+    #card h2 {
+      margin: 0;
+      font-size: 28px;
+      color: #222;
+    }
+    #card p {
+      margin: 10px 0 0;
+      font-size: 18px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      background: #7b2cbf;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #5a189a;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Birthday Card Maker 🎉</h1>
+
+  <div class="form-box">
+    <label>Recipient Name:</label>
+    <input type="text" id="name" placeholder="Enter name">
+
+    <label>Message:</label>
+    <textarea id="message" rows="3" placeholder="Enter birthday message"></textarea>
+
+    <label>Theme:</label>
+    <select id="theme">
+      <option value="colorful">Colorful</option>
+      <option value="classic">Classic</option>
+      <option value="elegant">Elegant</option>
+    </select>
+    <br>
+    <button onclick="updateCard()">Preview Card</button>
+    <button onclick="downloadCard()">Download as PNG</button>
+  </div>
+
+  <div id="card">
+    <h2>Happy Birthday!</h2>
+    <p id="cardName">[Name]</p>
+    <p id="cardMessage">[Your message will appear here]</p>
+  </div>
+
+  <!-- html2canvas library for screenshot -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    function updateCard() {
+      let name = document.getElementById("name").value;
+      let message = document.getElementById("message").value;
+      let theme = document.getElementById("theme").value;
+
+      document.getElementById("cardName").innerText = name ? "To: " + name : "[Name]";
+      document.getElementById("cardMessage").innerText = message || "[Your message will appear here]";
+
+      let card = document.getElementById("card");
+
+      if (theme === "colorful") {
+        card.style.background = "linear-gradient(135deg, #ffdee9, #b5fffc)";
+        card.style.color = "#222";
+      } else if (theme === "classic") {
+        card.style.background = "#fff8dc";
+        card.style.color = "#333";
+        card.style.fontFamily = "Georgia, serif";
+      } else if (theme === "elegant") {
+        card.style.background = "linear-gradient(135deg, #434343, #000000)";
+        card.style.color = "white";
+        card.style.fontFamily = "'Times New Roman', serif";
+      }
+    }
+
+    function downloadCard() {
+      let card = document.getElementById("card");
+      html2canvas(card).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "birthday_card.png";
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
